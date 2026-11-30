@@ -136,3 +136,64 @@ void bacaPasangan(const string &namaFile, const string kunci[], int nilai[], int
             if (k == kunci[i]) nilai[i] = v;
     }
 }
+
+int inputAngka(const string &pesan, int minimal, int maksimal) {
+    while (true) {
+        cout << pesan;
+        string s = bacaBaris();
+        bool angka = !s.empty() && s.size() <= 9;
+        for (size_t i = 0; i < s.size(); i++)
+            if (!isdigit((unsigned char)s[i])) angka = false;
+        if (angka) {
+            int nilai = atoi(s.c_str());
+            if (nilai >= minimal && nilai <= maksimal) return nilai;
+        }
+        cout << "  [!] Masukkan angka " << minimal << " - " << maksimal << ".\n";
+    }
+}
+
+char inputHurufKursi(const string &pesan) {
+    while (true) {
+        cout << pesan;
+        string s = bacaBaris();
+        if (s.size() == 1) {
+            char h = toupper(s[0]);
+            if (HURUF_KURSI.find(h) != string::npos) return h;
+        }
+        cout << "  [!] Huruf kursi harus salah satu dari A, B, C, D, E, F.\n";
+    }
+}
+
+bool inputYaTidak(const string &pesan) {
+    while (true) {
+        cout << pesan;
+        string s = bacaBaris();
+        if (s == "Y" || s == "y") return true;
+        if (s == "T" || s == "t") return false;
+        cout << "  [!] Jawab dengan Y atau T.\n";
+    }
+}
+
+int kelasDariBaris(int baris) {
+    for (int k = 0; k < 3; k++)
+        if (baris >= BARIS_AWAL[k] && baris <= BARIS_AKHIR[k]) return k;
+    return -1;
+}
+
+int hitungKosongKelas(int k) {
+    int jumlah = 0;
+    for (int b = BARIS_AWAL[k]; b <= BARIS_AKHIR[k]; b++)
+        for (int j = 0; j < JUMLAH_KOLOM; j++)
+            if (kursi[b - 1][j] == KOSONG) jumlah++;
+    return jumlah;
+
+bool cariKosongPertama(int k, int &baris, char &huruf) {
+    for (int b = BARIS_AWAL[k]; b <= BARIS_AKHIR[k]; b++)
+        for (int j = 0; j < JUMLAH_KOLOM; j++)
+            if (kursi[b - 1][j] == KOSONG) {
+                baris = b;
+                huruf = HURUF_KURSI[j];
+                return true;
+            }
+    return false;
+}
